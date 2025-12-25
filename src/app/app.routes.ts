@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { BudgetDetails } from './pages/budget-details/budget-details';
 import { Home } from './pages/home/home';
 import { CreateAccount } from './pages/create-account/create-account';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
 	{
@@ -12,11 +13,13 @@ export const routes: Routes = [
 	},
 	{
 		path: 'home',
-		component : Home
+		component : Home,
+		canActivate : [authGuard]
 	},
 	{
 		path : 'details/:id',
-		component : BudgetDetails
+		component : BudgetDetails,
+		canActivate : [authGuard]
 	}, 	
 	{
 		path: 'create-account',

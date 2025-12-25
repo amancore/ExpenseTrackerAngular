@@ -1,9 +1,23 @@
 <div class="create-account-container flex p-6 w-full h-full justify-center items-center">
-	<div class="container flex gap-8">
-		<div class="left-section flex flex-col flex-1 gap-y-4">
+
+	<div class="container flex gap-8 h-fit">
+		<div [formGroup]="accountForm" class="left-section flex flex-col flex-1 gap-y-4">
 			<h1 class="text-[72px] font-bold">Take Control of <span class="text-brand-accent">Your Money</span></h1>
+			<p class="text-2xl">Personal budgeting is the secret to financial freedom. Start your journey today.</p>
+			<input formControlName="name" class="input-select" type="text" placeholder="Enter account name">
+
+			<button [disabled]="accountForm.invalid" (click)="createAccount()" class="btn bg-brand-text text-white border-none w-fit text-[19px]">Create Account 
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+					class="size-6">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+				</svg>
+
+			</button>
 		</div>
-		<div class="right-section"></div>
+		<div class="right-section flex-1">
+			<img src="budget.jpg" alt="budget" />
+		</div>
 	</div>
 </div>
 
